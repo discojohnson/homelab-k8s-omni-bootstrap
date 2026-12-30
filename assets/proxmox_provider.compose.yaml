@@ -3,9 +3,9 @@ services:
     image: ghcr.io/siderolabs/omni-infra-provider-proxmox
     container_name: omni-infra-provider-proxmox
     env_file:
-      - ${OMNI_ASSETS}/proxmox_provider.env.decrypted
+      - ${OMNI_ASSETS}/proxmox_provider.env
     volumes:
-      - ${OMNI_ASSETS}/proxmox_provider.config.yaml.decrypted:/config.yaml
+      - ${OMNI_ASSETS}/proxmox_provider.config.yaml:/config.yaml
     command: >
       --config-file /config.yaml
       --omni-api-endpoint ${OMNI_ENDPOINT}
