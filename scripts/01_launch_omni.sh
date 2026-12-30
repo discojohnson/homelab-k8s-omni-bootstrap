@@ -1,3 +1,8 @@
+if [ `whoami` != "root" ]; then
+  echo "Must run this as root"
+  exit 1
+fi
+
 export OMNI_VERSION=`wget -qO - "https://api.github.com/repos/siderolabs/omni/releases/latest" | grep -Po '"tag_name": "\K.*?(?=")'`
 
 export OMNI_ASSETS=~/omni

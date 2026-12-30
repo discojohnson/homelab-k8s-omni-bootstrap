@@ -1,3 +1,8 @@
+if [ `whoami` != "root" ]; then
+  echo "Must run this as root"
+  exit 1
+fi
+
 apt-get install -y certbot python3-certbot-dns-cloudflare git curl openssl gpg build-essential procps file
 
 OMNI_ASSETS=~/omni
