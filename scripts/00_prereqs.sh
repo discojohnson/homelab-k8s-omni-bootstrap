@@ -30,6 +30,7 @@ OMNI_VERSION=`wget -qO - "https://api.github.com/repos/siderolabs/omni/releases/
 curl https://raw.githubusercontent.com/siderolabs/omni/v${OMNI_VERSION}/deploy/compose/env.template > ${OMNI_ENV_TEMPLATE}
 curl https://raw.githubusercontent.com/siderolabs/omni/v${OMNI_VERSION}/deploy/compose/compose.yaml -o ${OMNI_COMPOSE_TEMPLATE}
 
+# this is temporary as we're relying on an auth-saml-metadata pointing to a file instead of auth-saml-url. ideally we'll use the OMNI_ENV_TEMPLATE as a real starting point. as such, the omni.env and omni.compose.yaml from assets will be used. this is kind of a big deal TODO
 cp ../assets/omni.env ${OMNI_ASSETS}/omni.env
 cp ../assets/omni.compose.yaml ${OMNI_ASSETS}/omni.compose.yaml
 
