@@ -38,7 +38,7 @@ cp ../assets/omni.compose.yaml ${OMNI_ASSETS}/omni.compose.yaml
 #######
 echo "Private Environment Overrides"
 
-OMNI_PRIVATE_ENV=${OMNI_ASSETS}/private.env.decrypted
+OMNI_PRIVATE_ENV=${OMNI_ASSETS}/private.env
 echo "..Copying template to ${OMNI_PRIVATE_ENV}"
 cp ../assets/private.env.template ${OMNI_PRIVATE_ENV}
 
@@ -74,7 +74,7 @@ fi
 #######
 echo "Certbot"
 
-CLOUDFLARE_INI=${OMNI_ASSETS}/cloudflare.ini.decrypted
+CLOUDFLARE_INI=${OMNI_ASSETS}/cloudflare.ini
 echo "..Copying template to ${CLOUDFLARE_INI}"
 cp ../assets/cloudflare.ini.template ${CLOUDFLARE_INI}
 
