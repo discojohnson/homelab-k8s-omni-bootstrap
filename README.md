@@ -79,7 +79,7 @@ Next follow step 4 from this blog (https://andreivasiliu.com/need-for-speed-auto
 
 ## Import Machine Classes
 
-Use machine-classes/samples/control-plane.yaml.template to define how your control plane VMs should run. Repeat for worker.yaml.template for the worker nodes. Place these modifications in the ../working/ directory so you can add them all at once with a single command
+Use machine-classes/samples/control-plane.yaml.template to define how your control plane VMs should run. Repeat for worker.yaml.template for the worker nodes. Place these modifications in the ../working/ directory so you can add them all at once with a single command. Note that you may need to modify, at a minimum, the storage_selector value first.
 
 ```bash
 omnictl apply -f machine-classes/working/
@@ -89,6 +89,14 @@ omnictl apply -f machine-classes/working/
 
 ```bash
 brew install helm
+```
+
+## Configure TrueNAS CSI
+
+Following the official instructions (https://www.truenas.com/docs/solutions/integrations/csi-driver/administrators-guide/) you'll need to create an API token for a user to create the iSCSI volumes. Modify the values in assets/truenas.env.template with whatever is right for your environment.
+
+```bash
+sudo sh 03_truenas-csi.sh
 ```
 
 ## Create your cluster
