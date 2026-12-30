@@ -6,9 +6,16 @@ echo "Proxmox Provider"
 ####### environment file
 #######
 echo "Environment file"
-PROXMOX_ENV=${OMNI_ASSETS}/proxmox_provider.env.decrypted
+PROXMOX_ENV=${OMNI_ASSETS}/proxmox_provider.env
 echo "..Copying template to ${PROXMOX_ENV}"
 cp ../assets/proxmox_provider.env.template ${PROXMOX_ENV}
+
+echo "..Checking if encrypted version already exists"
+if [ -e ../assets/proxmox_provider.env.encrypted ]; then
+  echo "....It does, so decrypt it"
+  sh decrypt.sh ../assets/proxmox_provider.env.encrypted ${PROXMOX_ENV}
+  echo "....Source it"
+fi
 
 echo "..Sourcing ${PROXMOX_ENV}"
 . ${PROXMOX_ENV}
