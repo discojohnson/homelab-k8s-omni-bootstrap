@@ -1,3 +1,8 @@
+if [ `whoami` != "root" ]; then
+  echo "Must run this as root"
+  exit 1
+fi
+
 export OMNI_ASSETS=~/omni
 
 echo "Proxmox Provider"
