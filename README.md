@@ -7,7 +7,7 @@ These instructions are for deploying Omni as a pet (vs livestock), but at least 
 
 The technology stack used is
 * Proxmox
-* Sidero Labs' Omni + Talos Linux for K8s and its management
+* Sidero Labs' Omni (+ Talos Linux for K8s and its management
 * Authentik for SSO
 * Cilium 1.19.4 (initially)
 * TrueNAS' tns-csi driver to manage iSCSI volumes
@@ -62,7 +62,7 @@ sudo sh 01_launch_omni.sh
 
 ## Proxmox Provider
 Follow step 3 from this blog (https://andreivasiliu.com/need-for-speed-automating-proxmox-k8s-clusters-with-talos-omni/#step-2-configure-the-omni-infrastructure-provider) to create a Provider named proxmox. Place the values in assets/proxmox_provider.env.template file.
-Next update assets/proxmox_provider.config.yaml.template to include the URL for your proxmox cluster, as well as the tokenID and tokenSecret values for the API token you created which has permissions to deploy and destroy these clusters. Admin is probably fine for home users.
+Next update assets/proxmox_provider.config.yaml.template to include the URL for your proxmox cluster, as well as the tokenID and tokenSecret values for the API token you create which has permissions to deploy and destroy these clusters. Admin is probably fine for home users. Example workflow from (https://andreivasiliu.com/need-for-speed-automating-proxmox-k8s-clusters-with-talos-omni/#step-1-create-a-proxmox-api-token).
 
 Then run the script to put it together and deploy
 ```bash
