@@ -108,6 +108,7 @@ omnictl cluster template validate -f ../cluster-template/argocd.yaml
 omnictl cluster template sync -f ../cluster-template/argocd.yaml --verbose
 sudo sh 04_argocd.sh
 sh 05_argocd_bootstrap.sh
+brew install argocd
 ```
 
 ## Create your cluster
