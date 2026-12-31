@@ -1,0 +1,33 @@
+kind: Cluster
+name: argocd
+kubernetes:
+  version: v1.38.0
+talos:
+  version: v1.15.0
+patches:
+  - name: allow-controlplane-scheduling
+    inline:
+      apiVersion: v1alpha1
+      kind: KubeNodeConfig
+      taints:
+        node-role.kubernetes.io/control-plane:
+          $patch: delete
+  - name: dhcp-plus-secondary-static-ip
+    inline:
+      machine:
+        network:
+          interfaces:
+            - deviceSelector:
+                physical: true
+              dhcp: true
+              addresses:
+                - 192.168.58.4/24
+---
+kind: ControlPlane
+machineClass:
+  name: argocd-single-node
+  size: 1
+systemExtensions:
+  - siderolabs/qemu-guest-agent
+
+
