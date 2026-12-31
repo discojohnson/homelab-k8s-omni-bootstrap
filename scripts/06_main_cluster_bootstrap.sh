@@ -8,7 +8,7 @@ echo "Main Cluster bootstrapping"
 CLUSTER_NAME=bunker
 
 echo "Building Helm values for Cilium for installation"
-CILIUM_BOOTSTRAP=/tmp/cilium-bootstrap.yaml
+CILIUM_BOOTSTRAP=../cluster-template/patches/cilium-bootstrap.yaml
 helm template cilium oci://quay.io/cilium/charts/cilium \
   --version 1.20.5 \
   --namespace kube-system \
@@ -30,38 +30,4 @@ helm template cilium oci://quay.io/cilium/charts/cilium \
   --set cgroup.autoMount.enabled=false \
   --set cgroup.hostRoot=/sys/fs/cgroup > ${CILIUM_BOOTSTRAP}
 
-python3 -c '
-import yaml
-
-with open("/tmp/cilium-bootstrap.yaml") as f:
-    cilium_text = f.read()
-
-with open("/tmp/truenas-csi-driver.yaml") as f:
-    csi_text = f.read()
-
-with open("../cluster-template/bunker-cluster.yaml") as f:
-    docs = list(yaml.safe_load_all(f))
-
-docs[0]["patches"].append({
-    "name": "bootstrap_inline-manifests",
-    "inline": {
-        "cluster": {
-            "inlineManifests": [
-                {
-                    "name": "cilium",
-                    "contents": cilium_text
-                },
-                {
-                    "name": "truenas-csi",
-                    "contents": csi_text
-                }
-            ]
-        }
-    }
-})
-
-with open("../cluster-template/bunker-cluster-release.yaml", "w") as f:
-    yaml.safe_dump_all(docs, f, sort_keys=False)
-'
-
-omnictl cluster template validate -f ../cluster-template/bunker-cluster-release.yaml
+omnictl cluster template validate -f ../cluster-template/bunker-cluster.yaml

@@ -89,5 +89,5 @@ sed -i "s|your-api-key|${TRUENAS_API_KEY}|g" ${TRUENAS_CSI_DRIVER}
 sed -i "s|YOUR-TRUENAS-IP|${TRUENAS_IP}|g" ${TRUENAS_CSI_DRIVER}
 sed -i "s|tank|${TRUENAS_POOL_PATH}|g" ${TRUENAS_CSI_DRIVER}
 
-cp ${TRUENAS_CSI_DRIVER} /tmp/truenas-csi-driver.yaml
-chmod +r /tmp/truenas-csi-driver.yaml
+cp ${TRUENAS_CSI_DRIVER} ../cluster-template/patches/truenas-csi-driver.yaml
+chown omni:omni ../cluster-template/patches/truenas-csi-driver.yaml

@@ -2,19 +2,28 @@ kind: Cluster
 name: bunker
 kubernetes:
   version: v1.38.0
+  manifests:
+    - name: cilium
+      file: patches/cilium-bootstrap.yaml
+      mode: one-time
+    - name: truenas-csi
+      file: patches/truenas-csi-driver.yaml
+      mode: one-time
 talos:
   version: v1.15.0
 features:
   useEmbeddedDiscoveryService: true
 patches:
-  - name: disable-flannel-and-kube-proxy
+  - name: disable-default-cni
     inline:
-      cluster:
-        network:
-          cni:
-            name: none
-        proxy:
-          disabled: true
+      apiVersion: v1alpha1
+      kind: KubeFlannelCNIConfig
+      $patch: delete
+  - name: disable-kube-proxy
+    inline:
+      apiVersion: v1alpha1
+      kind: KubeProxyConfig
+      $patch: delete
 ---
 kind: ControlPlane
 machineClass:
