@@ -99,6 +99,17 @@ Following the official instructions (https://www.truenas.com/docs/solutions/inte
 sudo sh 03_truenas-csi.sh
 ```
 
+## Configure ArgoCD single-node cluster
+
+This is a multi-step process, where first we create a single-node cluster, then get some configuration items needed for a second script, then run said second script
+
+```bash
+omnictl cluster template validate -f ../cluster-template/argocd.yaml
+omnictl cluster template sync -f ../cluster-template/argocd.yaml --verbose
+sudo sh 04_argocd.sh
+sh 05_argocd_bootstrap.sh
+```
+
 ## Create your cluster
 
 ```bash
