@@ -79,7 +79,7 @@ spec:
 EOF
 
 echo "Install ArgoCD"
-cat <<EOF > /tmp/argocd-values.yaml
+cat <<EOF > ../assets/argocd-values.yaml
 global:
   domain: ${ARGOCD_DOMAIN}
 
@@ -135,10 +135,8 @@ EOF
 
 helm upgrade --install argocd oci://ghcr.io/argoproj/argo-helm/argo-cd \
   --namespace argocd \
-  --values /tmp/argocd-values.yaml \
+  --values ../assets/argocd-values.yaml \
   --wait
-
-rm -f /tmp/argocd-values.yaml
 
 echo "..Retrieving Initial Admin Password"
 ARGOCD_PASS=$(kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d)
