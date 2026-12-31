@@ -28,9 +28,9 @@ export TRUENAS_IP
 export TRUENAS_POOL_PATH
 
 echo "Fetching CSI Driver yaml"
-TRUENAS_CSI_DRIVER_TEMPLATE=truenas-csi-driver.yaml.template
-TRUENAS_CSI_DRIVER=truenas-csi-driver.yaml
-curl  https://raw.githubusercontent.com/truenas/truenas-csi/master/deploy/truenas-csi-driver.yaml -o ${TRUENAS_CSI_DRIVER_TEMPLATE}
+TRUENAS_CSI_DRIVER_TEMPLATE=${OMNI_ASSETS}/truenas-csi-driver.yaml.template
+TRUENAS_CSI_DRIVER=${OMNI_ASSETS}/truenas-csi-driver.yaml
+curl https://raw.githubusercontent.com/truenas/truenas-csi/master/deploy/truenas-csi-driver.yaml -o ${TRUENAS_CSI_DRIVER_TEMPLATE}
 
 echo "Replacing template with values from truenas.env"
 cp ${TRUENAS_CSI_DRIVER_TEMPLATE} ${TRUENAS_CSI_DRIVER}
